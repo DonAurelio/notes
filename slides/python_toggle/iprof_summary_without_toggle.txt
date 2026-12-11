@@ -1,0 +1,11 @@
+BACKEND_PYTORCH | 1 Hostnames | 1 Processes | 1 Threads | 
+
+                     Name |    Time | Time(%) | Calls | Average |     Min |     Max |         
+              aten::randn | 24.99ms |  31.25% |     1 | 24.99ms | 24.99ms | 24.99ms |         
+            aten::normal_ | 24.84ms |  31.06% |     1 | 24.84ms | 24.84ms | 24.84ms |         
+             aten::matmul | 15.05ms |  18.82% |     1 | 15.05ms | 15.05ms | 15.05ms |         
+                 aten::mm | 15.03ms |  18.79% |     1 | 15.03ms | 15.03ms | 15.03ms |         
+aten::empty.memory_format | 65.22us |   0.08% |     1 | 65.22us | 65.22us | 65.22us |         
+       aten::resolve_conj |  4.31us |   0.01% |     3 |  1.44us |   226ns |  3.85us |         
+                    Total | 79.97ms | 100.00% |     8 |                                       
+
