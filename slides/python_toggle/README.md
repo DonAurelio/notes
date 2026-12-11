@@ -1,4 +1,4 @@
-# iprof: tracing a region of code
+# iprof: analyzing a region of code
 
 ```python
 # model.py
