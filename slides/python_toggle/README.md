@@ -1,11 +1,4 @@
-# Trace only the region you care about
-
-Wrap a block in `thapi.region()` and run `iprof --toggle-on`: the tally and timeline keep only what happens inside it.
-
-```bash
-iprof --backends pytorch --analysis-output iprof_summary_without_toggle.txt -- python model.py
-iprof --toggle-on --backends pytorch --analysis-output iprof_summary_with_toggle.txt -- python model.py
-```
+# iprof: tracing a region of code
 
 ```python
 # model.py
@@ -17,9 +10,27 @@ with thapi.region():
 y = torch.matmul(x, x)
 ```
 
-# Same code, with and without `--toggle-on`
+### Region: implicit
 
-Without `--toggle-on`:
+```bash
+iprof -- python model.py
+```
+
+```text
+BACKEND_PYTORCH | 1 Hostnames | 1 Processes | 1 Threads | 
+
+                     Name |    Time | Time(%) | Calls | Average |     Min |     Max |         
+              aten::randn | 28.15ms |  50.07% |     1 | 28.15ms | 28.15ms | 28.15ms |         
+            aten::normal_ | 28.00ms |  49.80% |     1 | 28.00ms | 28.00ms | 28.00ms |         
+aten::empty.memory_format | 73.49us |   0.13% |     1 | 73.49us | 73.49us | 73.49us |         
+                    Total | 56.22ms | 100.00% |     3 |                                       
+```
+
+### Region: explicit
+
+```bash
+iprof -- python model.py
+```
 
 ```text
 BACKEND_PYTORCH | 1 Hostnames | 1 Processes | 1 Threads | 
@@ -34,9 +45,12 @@ aten::empty.memory_format | 65.22us |   0.08% |     1 | 65.22us | 65.22us | 65.2
                     Total | 79.97ms | 100.00% |     8 |                                       
 ```
 
-🔗 [Explore this trace in Perfetto](https://ui.perfetto.dev/#!/?url=https://raw.githubusercontent.com/DonAurelio/notes/main/slides/python_toggle/iprof_timeline_without_toggle.pftrace)
+🔗 [Timeline](https://ui.perfetto.dev/#!/?url=https://raw.githubusercontent.com/DonAurelio/notes/main/slides/python_toggle/iprof_timeline_without_toggle.pftrace)
+📄 [Full tally](iprof_summary_without_toggle.txt)
 
-With `--toggle-on`:
+```bash
+iprof --region-only -- python model.py
+```
 
 ```text
 BACKEND_PYTORCH | 1 Hostnames | 1 Processes | 1 Threads | 
@@ -47,8 +61,6 @@ BACKEND_PYTORCH | 1 Hostnames | 1 Processes | 1 Threads |
 aten::empty.memory_format | 73.49us |   0.13% |     1 | 73.49us | 73.49us | 73.49us |         
                     Total | 56.22ms | 100.00% |     3 |                                       
 ```
+🔗 [Timeline](https://ui.perfetto.dev/#!/?url=https://raw.githubusercontent.com/DonAurelio/notes/main/slides/python_toggle/iprof_timeline_with_toggle.pftrace)
+📄 [Region tally](iprof_summary_with_toggle.txt)
 
-📄 [Full tally without](iprof_summary_without_toggle.txt) ·
-[Full tally with](iprof_summary_with_toggle.txt)
-
-🔗 [Explore this trace in Perfetto](https://ui.perfetto.dev/#!/?url=https://raw.githubusercontent.com/DonAurelio/notes/main/slides/python_toggle/iprof_timeline_with_toggle.pftrace)
